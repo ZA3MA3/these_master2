@@ -1,0 +1,163 @@
+% these
+\documentclass[12pt,a4paper]{report}
+\usepackage{lipsum}
+\usepackage{pdfpages}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{arabtex}
+\usepackage{utf8}
+\setcode{utf8}
+\usepackage{times}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{lscape}
+\usepackage{subcaption} % subfigure
+\usepackage{wrapfig} % subtables
+%\usepackage[table]{xcolor} % color for table
+\usepackage{xcolor,soul}
+\usepackage{comment} 
+\usepackage{minitoc} % mini tof
+\usepackage{listings} % for codes
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage[toc,acronym, section]{glossaries}
+\usepackage{todonotes}[disable]%
+\usepackage{tocloft}
+\usepackage{gensymb}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage[section]{placeins}
+%\usepackage[Lenny]{fncychap}
+\newcommand\blankpage{%
+    \null
+    \thispagestyle{empty}%
+    \addtocounter{page}{-1}%
+    \newpage}
+    
+\renewcommand{\baselinestretch}{1.5} 
+    \pagestyle{fancy}
+    \lhead{\fancyplain{}{\textit{\leftmark}}}
+    \chead{}
+    \rhead{}
+\setcounter{tocdepth}{2}
+\setcounter{minitocdepth}{2}
+%\setcounter{secnumdepth}{4} 
+\renewcommand{\thepage}{\roman{page}}
+%\fancyfoot[L]{truc}
+%\fancyfoot[R]{\leftmark}
+
+\renewcommand\hl[1]{#1}
+\newcommand{\listequationsname}{List of Equations}
+\newlistof{myequations}{equ}{\listequationsname}
+\newcommand{\myequations}[1]{%
+\addcontentsline{equ}{myequations}{\protect\numberline{\theequation}#1}\par}
+\setlength{\cftmyequationsnumwidth}{2.5em}% Width of equation number in List of Equations
+
+
+\graphicspath{{figures/}}
+\author{Wafa MOUSSER}
+\title{A Deep Incremental Approach for Biological Image Classification}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\MyAlgo}{IDT }
+\newcommand{\ImageSize}{400  x 400 }
+\newcommand{\NbrImagesPerClass}{108 }
+\newcommand{\PatchsPerImage}{20 }
+\newcommand{\AugmentationsPerImage}{50 }
+\newcommand{\ColorLo}{0.7 }
+\newcommand{\TestSplit}{20\% }
+\newcommand{\ValidSplit}{10\% }
+\newcommand{\NbrEpochs}{100 }
+\newcommand{\ColorHi}{1.3 }
+\newcommand{\BatchSize}{32 }
+\newcommand{\BaseModel}{ResNet50 }
+\newcommand{\TargetMagnification}{200X }
+\newcommand{\FeatureExtractionCNN}{ResNet50 }
+%%%%
+\newenvironment{Figure}
+  {\par\medskip\noindent\minipage{\linewidth}}
+  {\endminipage\par\medskip}
+  
+\providecommand{\keywords}[1]
+{
+  \small	
+  \textbf{\textit{Keywords---}} #1
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeglossaries
+%\loadglsentries{chapters/Glossary}
+
+\begin{document}
+%\maketitle
+
+%\includepdf{Dossier_soutenance/Page_de_garde/Page_de_garde.pdf} 
+
+\afterpage{\blankpage}
+
+\dominitoc
+
+\input{chapters/Abstract}
+
+%\input{chapters/Acknowledgments}
+
+\chapter*{}
+\tableofcontents
+\addcontentsline{toc}{chapter}{Table of Contents}
+\adjustmtc
+
+%\newpage
+\listoffigures
+\addcontentsline{toc}{section}{List of Figures}
+\adjustmtc
+
+\newpage
+\listoftables
+\addcontentsline{toc}{section}{List of Tables}
+%\adjustmtc
+
+%\newpage
+%\lstlistoflistings
+%\addcontentsline{toc}{section}{List of listings}
+
+\newpage
+\listofmyequations
+\addcontentsline{toc}{section}{List of Equations}
+%\adjustmtc
+
+%\newpage
+%\addcontentsline{toc}{section}{List of Acronyms}
+%\printglossary[type=\acronymtype]
+%\adjustmtc
+%\afterpage{\blankpage}
+
+%\todototoc
+%\listoftodos
+
+\afterpage{\blankpage}
+
+\input{chapters/Introduction}
+
+%\input{chapters/Background}
+
+%\input{chapters/Literature_review}
+
+%\input{chapters/Methods}
+
+%\input{chapters/Results_and_discussion}
+
+%\input{chapters/Conclusion}
+
+%\bibliography{bibliography}
+%\addcontentsline{toc}{chapter}{Bibliography}
+%\adjustmtc
+%\bibliographystyle{unsrt}
+
+
+
+\end{document}
